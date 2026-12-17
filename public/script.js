@@ -1,16 +1,13 @@
-document.addEventListener('DOMContentLoaded', () => {
-
-    const menuButton = document.querySelector('.menu-button');
-    const nav = document.querySelector('.nav');
-
-    if (menuButton && nav) {
-
-        menuButton.addEventListener('click', () => {
-
-            nav.classList.toggle('mobile-open');
-
-        });
-
-    }
-
+document.addEventListener('DOMContentLoaded',()=>{
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const menu=document.querySelector('.menu-button'),nav=document.querySelector('.nav');
+ if(menu&&nav){menu.setAttribute('aria-expanded','false');menu.addEventListener('click',()=>{const open=nav.classList.toggle('mobile-open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('mobile-open');menu.setAttribute('aria-expanded','false')}))}
+ const bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+ const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')'};progress();addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);
+ const reveal=document.querySelectorAll('main section .section-heading,main section .products-text,main section .web-content,main section .cta-box');
+ const cards=document.querySelectorAll('.service-card,.product-mini-card,.portfolio-placeholder,.why-site-card,.site-type-card,.deliver-card,.sites-project-card');
+ reveal.forEach(el=>el.classList.add('motion-reveal'));cards.forEach((el,i)=>{el.classList.add('motion-card');el.style.setProperty('--reveal-delay',(i%4)*90+'ms')});document.documentElement.classList.add('has-motion');
+ if(!reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -45px 0px'});document.querySelectorAll('.motion-reveal,.motion-card').forEach(el=>io.observe(el))}else document.querySelectorAll('.motion-reveal,.motion-card').forEach(el=>el.classList.add('is-visible'));
+ if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){const aura=document.createElement('div');aura.className='cursor-aura';aura.setAttribute('aria-hidden','true');document.body.appendChild(aura);document.body.classList.add('cursor-active');let frame;addEventListener('pointermove',e=>{if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>aura.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%)')},{passive:true});document.documentElement.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-active'));document.documentElement.addEventListener('pointerenter',()=>document.body.classList.add('cursor-active'))}
+ const intro=document.createElement('div');intro.className='site-intro';intro.setAttribute('aria-hidden','true');intro.innerHTML='<div class="site-intro-inner"><img src="/images/logo-header.png" alt=""><span class="site-intro-name">Tecnologia que impulsiona</span><span class="site-intro-track"></span></div>';document.body.appendChild(intro);setTimeout(()=>{intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),700)},reduced?350:1050);
 });
