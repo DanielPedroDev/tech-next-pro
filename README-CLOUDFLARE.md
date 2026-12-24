@@ -29,7 +29,7 @@ npm run dev
 6. O nome do Worker deve ser `tech-next-pro`, igual ao campo `name` do `wrangler.jsonc`.
 7. Aguarde a prévia da branch `migration/cloudflare-workers` e teste todas as páginas no endereço temporário.
 
-Assim, a branch de migração gera uma prévia isolada. A branch `main) continua sendo a referência de produção e o domínio atual não é alterado.
+Assim, a branch de migração gera uma prévia isolada. A branch `main` continua sendo a referência de produção e o domínio atual não é alterado.
 
 ## Migrar o domínio depois da aprovação
 
