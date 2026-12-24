@@ -1,0 +1,16 @@
+# Dependências e artefatos locais
+node_modules/
+dist/
+.wrangler/
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Sistema operacional e editores
+.DS_Store
+.vscode/
+.idea/
