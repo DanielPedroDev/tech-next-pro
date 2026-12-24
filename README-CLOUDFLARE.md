@@ -19,16 +19,21 @@ npm run build
 npm run dev
 ```
 
-## Publicar na Cloudflare
+## Criar uma prévia na Cloudflare sem afetar o site atual
 
-1. No painel Cloudflare, abra **Workers & Pages** e crie um Worker conectado ao GitHub.
-2. Selecione o repositório `DanielPedroDev/tech-next-pro` e o branch `migration/cloudflare-workers`.
-3. Configure o comando de build como `npm run build`.
-4. Configure o comando de deploy como `npx wrangler deploy`.
-5. Faça o primeiro deploy no endereço `*.workers.dev` e teste todas as páginas e arquivos.
-6. Só depois da validação, adicione `technextpro.com.br` como domínio personalizado ao Worker.
+1. No painel Cloudflare, abra **Workers & Pages** e selecione **Create application**.
+2. Escolha a integração com GitHub e autorize o acesso ao repositório `DanielPedroDev/tech-next-pro`.
+3. Selecione o branch de produção `main` e mantenha os previews de branches habilitados.
+4. Configure o comando de build como `npm run build`.
+5. Para prévias, use `npx wrangler preview` (padrão do Workers Builds).
+6. O nome do Worker deve ser `tech-next-pro`, igual ao campo `name` do `wrangler.jsonc`.
+7. Aguarde a prévia da branch `migration/cloudflare-workers` e teste todas as páginas no endereço temporário.
 
-**Não altere o DNS nem desative a hospedagem atual antes de concluir os testes.**
+Assim, a branch de migração gera uma prévia isolada. A branch `main) continua sendo a referência de produção e o domínio atual não é alterado.
+
+## Migrar o domínio depois da aprovação
+
+Somente depois de validar a prévia e aprovar a migração, conecte `technextpro.com.br` como domínio personalizado ao Worker e revise os registros DNS. Não desative a hospedagem atual antes de confirmar o funcionamento do novo endereço.
 
 ## Segredos
 
