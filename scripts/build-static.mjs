@@ -27,26 +27,26 @@ for (const file of templates) {
   // durante o build para que o resultado seja HTML estático no Workers.
   html = html.replaceAll("<%= new Date().getFullYear() %>", year);
 
-  if (/<%[\\s\\S]*?%>/.test(html)) {
+  if (/<%[\s\S]*?%>/.test(html)) {
     throw new Error(`A página ${file} contém uma expressão EJS não tratada.`);
   }
 
   if (!/^<!doctype html>/i.test(html.trimStart())) {
-    html = `<!doctype html>\\n${html}`;
+    html = `<!doctype html>\n${html}`;
   }
 
-  if (!/<html\\b/i.test(html)) {
-    html = html.replace(/^<!doctype html>\\s*/i, (doctype) => `${doctype}<html lang="pt-BR">\\n`);
-    if (!/<\\/html>/i.test(html)) {
-      html = `${html}\\n</html>\\n`;
+  if (!/<html\b/i.test(html)) {
+    html = html.replace(/^<!doctype html>\s*/i, (doctype) => `${doctype}<html lang="pt-BR">\n`);
+    if (!/<\/html>/i.test(html)) {
+      html = `${html}\n</html>\n`;
     }
   } else if (!/<html[^>]*lang=/i.test(html)) {
-    html = html.replace(/<html\\b/i, '<html lang="pt-BR"');
+    html = html.replace(/<html\b/i, '<html lang="pt-BR"');
   }
 
-  const outputName = file.replace(/\\.ejs$/i, ".html");
+  const outputName = file.replace(/\.ejs$/i, ".html");
   await writeFile(path.join(outputDir, outputName), html, "utf8");
   console.log(`✓ ${outputName}`);
 }
 
-console.log(`\\nBuild concluído: ${templates.length} páginas e arquivos públicos copiados para /dist.`);
+console.log(`\nBuild concluído: ${templates.length} páginas e arquivos públicos copiados para /dist.`);
