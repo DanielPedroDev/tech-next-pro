@@ -3248,3 +3248,328 @@ button, a, input, select, textarea {
         padding: 18px;
     }
 }
+
+
+/* =========================================================
+   TECH NEXT PRO — MICROINTERAÇÕES E ANIMAÇÕES PREMIUM
+   Adicionado como camada progressiva: preserva o layout atual.
+   ========================================================= */
+
+.scroll-progress {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #0877ff 0%, #00d9ff 55%, #8cf5ff 100%);
+    box-shadow: 0 0 14px rgba(0, 217, 255, .55);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.cinematic-intro {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 22px;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(0, 119, 255, .17), transparent 32%),
+        #03070d;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .65s ease, visibility .65s ease;
+    pointer-events: none;
+}
+
+.cinematic-intro::before,
+.cinematic-intro::after {
+    content: "";
+    position: absolute;
+    width: min(68vw, 520px);
+    height: 1px;
+    left: 50%;
+    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, .32), transparent);
+    transform: translateX(-50%);
+}
+.cinematic-intro::before { top: 26%; }
+.cinematic-intro::after { bottom: 26%; }
+
+.intro-mark {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 9px;
+    color: #f4f8fc;
+    font-size: clamp(20px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: .2em;
+    animation: intro-mark-in .8s cubic-bezier(.2,.75,.25,1) both;
+}
+.intro-mark strong {
+    color: #00d9ff;
+    font-size: .72em;
+    letter-spacing: .3em;
+}
+.intro-line {
+    width: min(260px, 56vw);
+    height: 2px;
+    overflow: hidden;
+    margin: 0 auto;
+    background: rgba(255,255,255,.1);
+}
+.intro-line i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, #0877ff, #00d9ff);
+    animation: intro-line-run .85s .12s ease-out forwards;
+}
+.cinematic-intro.intro-leaving {
+    opacity: 0;
+    visibility: hidden;
+}
+@keyframes intro-mark-in {
+    from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes intro-line-run { to { transform: scaleX(1); } }
+
+.motion-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+        opacity .72s cubic-bezier(.2,.7,.2,1),
+        transform .72s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+.motion-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.cursor-glow {
+    position: fixed;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0, 153, 255, .10) 0%, rgba(0, 217, 255, .045) 34%, transparent 70%);
+    transform: translate3d(calc(var(--pointer-x, -500px) - 50%), calc(var(--pointer-y, -500px) - 50%), 0);
+    transition: opacity .35s ease;
+}
+.cursor-glow.cursor-glow-active { opacity: 1; }
+
+.interactive-card {
+    transition:
+        transform .38s cubic-bezier(.2,.7,.2,1),
+        border-color .38s ease,
+        box-shadow .38s ease,
+        background-color .38s ease;
+}
+.interactive-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0, 217, 255, .28);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .24), 0 0 28px rgba(0, 153, 255, .07);
+}
+
+.header {
+    transition: background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.header:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .16);
+}
+
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #00d9ff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    .cursor-glow { display: none; }
+    .motion-reveal {
+        transform: translate3d(0, 16px, 0);
+        transition-duration: .55s;
+    }
+    .interactive-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    .cinematic-intro::before { top: 31%; }
+    .cinematic-intro::after { bottom: 31%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .motion-reveal {
+        opacity: 1;
+        transform: none;
+    }
+    .cursor-glow { display: none !important; }
+}
+
+
+/* =========================================================
+   TECH NEXT PRO — EXPERIÊNCIA CINEMATOGRÁFICA 3D
+   Camada visual progressiva; conteúdo e rotas originais preservados.
+   ========================================================= */
+.hero {
+    isolation: isolate;
+    perspective: 1200px;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(115deg, rgba(2,7,15,.96) 0%, rgba(2,7,15,.76) 43%, rgba(2,7,15,.12) 100%),
+      radial-gradient(ellipse at 76% 48%, rgba(0,145,255,.17), transparent 43%);
+}
+.hero-grid { z-index: 0; }
+.hero-content { z-index: 2; }
+.hero-logo {
+    min-height: 510px;
+    isolation: isolate;
+    transform-style: preserve-3d;
+}
+.hero-logo img {
+    width: min(76%, 390px);
+    z-index: 3;
+    filter: drop-shadow(0 0 34px rgba(0,145,255,.34)) drop-shadow(0 24px 55px rgba(0,0,0,.55));
+    animation: hero-logo-float 7s ease-in-out infinite;
+}
+.hero-3d-canvas {
+    position: absolute;
+    inset: -8%;
+    z-index: 1;
+    width: 116%;
+    height: 116%;
+    pointer-events: none;
+}
+.hero-3d-orbit-label {
+    position: absolute;
+    z-index: 4;
+    padding: 8px 12px;
+    border: 1px solid rgba(0,217,255,.22);
+    border-radius: 999px;
+    color: rgba(174,235,255,.86);
+    background: rgba(3,13,26,.56);
+    box-shadow: 0 0 28px rgba(0,145,255,.12), inset 0 1px rgba(255,255,255,.06);
+    backdrop-filter: blur(12px);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    white-space: nowrap;
+    animation: label-drift 6s ease-in-out infinite;
+}
+.orbit-label-one { top: 18%; right: 0; }
+.orbit-label-two { bottom: 17%; left: 0; animation-delay: -3s; }
+.logo-glow {
+    z-index: 0;
+    width: 62%;
+    height: 62%;
+    background: rgba(0,111,255,.28);
+    filter: blur(100px);
+}
+@keyframes hero-logo-float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-13px) rotate(2deg); }
+}
+@keyframes label-drift {
+    0%,100% { transform: translate3d(0,0,30px); }
+    50% { transform: translate3d(0,-9px,50px); }
+}
+.cinematic-intro {
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(0,116,255,.24), transparent 34%),
+      radial-gradient(ellipse at 50% 100%, rgba(0,217,255,.08), transparent 42%),
+      #02060d;
+}
+.cinematic-intro::before,
+.cinematic-intro::after {
+    width: min(82vw, 900px);
+    opacity: .7;
+}
+.intro-mark {
+    position: relative;
+    z-index: 2;
+    gap: 12px;
+    letter-spacing: .24em;
+    text-shadow: 0 0 32px rgba(0,145,255,.32);
+}
+.intro-mark strong {
+    text-shadow: 0 0 24px rgba(0,217,255,.8);
+}
+.intro-subtitle {
+    color: rgba(169,207,231,.62);
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: .38em;
+    animation: intro-mark-in 1s .25s both;
+}
+.intro-scan {
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,217,255,.08) 4px);
+    mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+}
+.intro-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(54vw, 430px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(0,217,255,.18);
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(0,119,255,.12), inset 0 0 70px rgba(0,119,255,.08);
+    transform: translate(-50%,-50%) rotateX(68deg) scale(.7);
+    animation: intro-core-in 1.3s cubic-bezier(.16,.8,.2,1) both;
+}
+.intro-core::before,.intro-core::after {
+    content:"";
+    position:absolute;
+    inset:12%;
+    border:1px solid rgba(0,217,255,.2);
+    border-radius:50%;
+    transform:rotateY(62deg);
+}
+.intro-core::after { inset:24%; transform:rotateY(-62deg) rotateX(55deg); }
+@keyframes intro-core-in {
+    from { opacity:0; transform:translate(-50%,-50%) rotateX(68deg) scale(.15); }
+    to { opacity:1; transform:translate(-50%,-50%) rotateX(68deg) scale(1); }
+}
+@media (max-width: 760px) {
+    .hero-logo { min-height: 320px; margin-top: 18px; }
+    .hero-logo img { width: min(72%, 290px); }
+    .hero-3d-canvas { inset: -4%; width:108%; height:108%; }
+    .orbit-label-one { top: 9%; right: -2px; }
+    .orbit-label-two { bottom: 8%; left: -2px; }
+    .hero::after { background: linear-gradient(180deg,rgba(2,7,15,.65),rgba(2,7,15,.16)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-logo img,.hero-3d-orbit-label { animation:none !important; }
+    .hero-3d-canvas { display:none; }
+}
