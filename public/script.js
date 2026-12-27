@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         loadThree().then(THREE => {
             const renderer = new THREE.WebGLRenderer({ canvas: heroScene, alpha: true, antialias: true });
+            renderer.outputColorSpace = THREE.SRGBColorSpace || renderer.outputColorSpace;
+            if (THREE.ACESFilmicToneMapping) renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.12;
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
@@ -218,6 +221,17 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }, { passive: true });
         document.addEventListener('pointerleave', () => glow.classList.remove('cursor-glow-active'));
+    }
+
+    // Iluminação dinâmica nos cards: segue o ponteiro sem mover o conteúdo.
+    if (!isTouch && !reduceMotion) {
+        document.querySelectorAll('.service-card, .product-mini-card, .portfolio-placeholder, .contact-card, .about-card, .site-type-card, .why-site-card').forEach(card => {
+            card.addEventListener('pointermove', event => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--card-x', ((event.clientX - rect.left) / rect.width * 100) + '%');
+                card.style.setProperty('--card-y', ((event.clientY - rect.top) / rect.height * 100) + '%');
+            }, { passive: true });
+        });
     }
 
     // Feedback tátil visual nos cards sem depender de bibliotecas externas.
