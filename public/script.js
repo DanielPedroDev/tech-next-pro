@@ -1,5 +1,93 @@
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Núcleo tridimensional procedural no hero. Carregamento progressivo e fallback sem dependências.
+    const heroScene = document.querySelector('.hero-3d-canvas');
+    if (heroScene && !reduceMotion) {
+        const loadThree = () => new Promise((resolve, reject) => {
+            if (window.THREE) return resolve(window.THREE);
+            const tag = document.createElement('script');
+            tag.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+            tag.async = true;
+            tag.onload = () => resolve(window.THREE);
+            tag.onerror = reject;
+            document.head.appendChild(tag);
+        });
+        loadThree().then(THREE => {
+            const renderer = new THREE.WebGLRenderer({ canvas: heroScene, alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+            camera.position.set(0, 0, 8.6);
+            scene.add(new THREE.AmbientLight(0x8bbcff, 1.25));
+            const key = new THREE.PointLight(0x087bff, 3.4, 18);
+            key.position.set(3, 3, 5); scene.add(key);
+            const rim = new THREE.PointLight(0x00eaff, 2.8, 16);
+            rim.position.set(-4, -2, 2); scene.add(rim);
+
+            const core = new THREE.Group(); scene.add(core);
+            const shell = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(1.42, 2),
+                new THREE.MeshPhysicalMaterial({ color: 0x071c3a, metalness: .82, roughness: .19, transmission: .08, transparent: true, opacity: .94, clearcoat: 1, clearcoatRoughness: .12 })
+            );
+            core.add(shell);
+            const wire = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(1.47, 2),
+                new THREE.MeshBasicMaterial({ color: 0x00dfff, wireframe: true, transparent: true, opacity: .36 })
+            );
+            core.add(wire);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x087fff, transparent: true, opacity: .72 });
+            for (let i = 0; i < 3; i++) {
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(2.05 + i * .18, .008 + i * .002, 8, 180), ringMat.clone());
+                ring.rotation.set(.65 + i * .52, .3 + i * .42, i * .7);
+                core.add(ring);
+            }
+            const particlesGeometry = new THREE.BufferGeometry();
+            const points = [];
+            for (let i = 0; i < 520; i++) {
+                const radius = 2.6 + Math.random() * 2.8;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                points.push(radius * Math.sin(phi) * Math.cos(theta), radius * Math.sin(phi) * Math.sin(theta), radius * Math.cos(phi));
+            }
+            particlesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+            const stars = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ color: 0x59caff, size: .018, transparent: true, opacity: .75 }));
+            scene.add(stars);
+
+            let targetX = 0, targetY = 0, scrollY = 0;
+            window.addEventListener('pointermove', event => {
+                targetY = ((event.clientX / window.innerWidth) - .5) * .42;
+                targetX = ((event.clientY / window.innerHeight) - .5) * .3;
+            }, { passive: true });
+            window.addEventListener('scroll', () => { scrollY = Math.min(window.scrollY / 900, 1); }, { passive: true });
+            const resize = () => {
+                const rect = heroScene.getBoundingClientRect();
+                const w = Math.max(1, rect.width), h = Math.max(1, rect.height);
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            };
+            resize();
+            if ('ResizeObserver' in window) new ResizeObserver(resize).observe(heroScene);
+            else window.addEventListener('resize', resize);
+            const clock = new THREE.Clock();
+            let frame;
+            const render = () => {
+                frame = window.requestAnimationFrame(render);
+                const t = clock.getElapsedTime();
+                core.rotation.y += (targetY + t * .075 - core.rotation.y) * .025;
+                core.rotation.x += (targetX + Math.sin(t * .32) * .08 - core.rotation.x) * .025;
+                core.position.y = Math.sin(t * .55) * .08 - scrollY * .16;
+                stars.rotation.y = t * .012;
+                renderer.render(scene, camera);
+            };
+            render();
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { cancelAnimationFrame(frame); }
+                else render();
+            });
+        }).catch(() => { heroScene.classList.add('three-unavailable'); });
+    }
+
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
     // Navegação mobile: estado acessível e fechamento após selecionar uma rota.
@@ -65,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const intro = document.createElement('div');
         intro.className = 'cinematic-intro';
         intro.setAttribute('aria-hidden', 'true');
-        intro.innerHTML = '<div class="intro-mark"><span>TECH NEXT</span><strong>PRO</strong></div><div class="intro-line"><i></i></div>';
+        intro.innerHTML = '<div class="intro-scan"></div><div class="intro-core"></div><div class="intro-mark"><span>TECH NEXT</span><strong>PRO</strong></div><div class="intro-subtitle">TECNOLOGIA • EXPERIÊNCIA • INOVAÇÃO</div><div class="intro-line"><i></i></div>';
         document.body.appendChild(intro);
         window.setTimeout(() => intro.classList.add('intro-leaving'), 1050);
         window.setTimeout(() => intro.remove(), 1750);
