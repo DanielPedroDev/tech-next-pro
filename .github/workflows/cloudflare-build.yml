@@ -1,0 +1,33 @@
+name: Validate Cloudflare build
+
+on:
+  push:
+    branches:
+      - migration/cloudflare-workers
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build static site
+        run: npm run build
+      - name: Verify generated pages
+        run: |
+          test -s dist/index.html
+          test -s dist/servicos.html
+          test -s dist/produtos.html
+          test -s dist/sites.html
+          test -s dist/portfolio.html
+          test -s dist/sobre.html
+          test -s dist/contato.html
