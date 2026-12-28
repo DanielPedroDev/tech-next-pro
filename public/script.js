@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const intro = document.createElement('div');
         intro.className = 'cinematic-intro';
         intro.setAttribute('aria-hidden', 'true');
-        intro.innerHTML = '<div class="intro-scan"></div><div class="intro-core"></div><div class="intro-core inner-core"></div><div class="intro-brand"><img src="/images/logo-tech-next-pro.png" alt="Tech Next Pro"></div><div class="intro-subtitle">TECNOLOGIA <i>•</i> EXPERIÊNCIA <i>•</i> INOVAÇÃO</div><div class="intro-line"><i></i></div><div class="intro-caption">PREPARANDO SUA EXPERIÊNCIA DIGITAL</div>';
+        intro.innerHTML = '<div class="intro-scan"></div><div class="intro-core"></div><div class="intro-core inner-core"></div><div class="intro-wordmark">EXPERIÊNCIA DIGITAL</div><div class="intro-subtitle">TECNOLOGIA <i>•</i> EXPERIÊNCIA <i>•</i> INOVAÇÃO</div><div class="intro-line"><i></i></div><div class="intro-caption">PREPARANDO SUA EXPERIÊNCIA DIGITAL</div>';
         document.body.appendChild(intro);
         window.setTimeout(() => intro.classList.add('intro-leaving'), 5350);
         window.setTimeout(() => intro.remove(), 6000);
