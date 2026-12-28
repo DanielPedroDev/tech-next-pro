@@ -240,4 +240,18 @@ document.addEventListener('DOMContentLoaded', () => {
             card.classList.add('interactive-card');
         });
     }
+    // Inclinação 3D discreta do letreiro, limitada para não competir com a navegação.
+    const brandSignature = document.querySelector('.brand-signature');
+    if (brandSignature && !isTouch && !reduceMotion) {
+        brandSignature.addEventListener('pointermove', event => {
+            const rect = brandSignature.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            brandSignature.style.transform = `rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 3).toFixed(2)}deg)`;
+        }, { passive: true });
+        brandSignature.addEventListener('pointerleave', () => {
+            brandSignature.style.transform = '';
+        }, { passive: true });
+    }
+
 });
