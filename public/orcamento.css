@@ -1,0 +1,32 @@
+/* TECH NEXT PRO — formulário de orçamento */
+.quote-section{background:radial-gradient(ellipse at 12% 45%,rgba(0,119,255,.10),transparent 42%),linear-gradient(180deg,#03070d,#06101c)}
+.quote-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,6vw,82px);align-items:start}
+.quote-intro{position:sticky;top:125px;padding-top:22px}
+.quote-intro h2{margin-top:18px;font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-1.5px}
+.quote-intro h2 span{display:block;background:linear-gradient(100deg,#1682ff,#00d9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote-intro>p{margin-top:18px;color:#b2c0d1;line-height:1.8}
+.quote-benefits{display:grid;gap:13px;margin:28px 0 0;padding:0;list-style:none;color:#d7e7f5;font-size:13px}
+.quote-benefits li{display:flex;gap:11px;align-items:flex-start}
+.quote-benefits li:before{content:"✓";color:#00d9ff;font-weight:900}
+.quote-form{padding:clamp(22px,3.2vw,36px);border:1px solid rgba(67,185,255,.22);border-radius:20px;background:radial-gradient(circle at 100% 0,rgba(0,145,255,.10),transparent 38%),linear-gradient(145deg,rgba(12,31,52,.92),rgba(4,12,22,.98));box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06)}
+.quote-form-heading{margin-bottom:25px}
+.quote-step{color:#00d9ff;font-size:10px;font-weight:800;letter-spacing:2px}
+.quote-form-heading h3{margin-top:9px;font-size:25px;color:#f6f9ff}
+.quote-form-heading p{margin-top:6px;color:#8fa5b9;font-size:12px}
+.quote-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.quote-field{display:grid;gap:8px;min-width:0}
+.quote-field-full{grid-column:1/-1}
+.quote-field>span{color:#dceaf6;font-size:12px;font-weight:700}
+.quote-field input,.quote-field select,.quote-field textarea{width:100%;min-width:0;border:1px solid rgba(125,197,230,.2);border-radius:9px;padding:13px 14px;background:rgba(1,7,14,.72);color:#f4f8ff;font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.quote-field input::placeholder,.quote-field textarea::placeholder{color:#71869b}
+.quote-field select{color-scheme:dark}
+.quote-field textarea{resize:vertical;min-height:112px}
+.quote-field input:focus,.quote-field select:focus,.quote-field textarea:focus{border-color:#00bfe8;box-shadow:0 0 0 3px rgba(0,191,232,.12)}
+.quote-consent{display:flex;align-items:flex-start;gap:10px;margin:20px 0;color:#9eb1c3;font-size:11px;line-height:1.65}
+.quote-consent input{margin-top:3px;accent-color:#00bfe8;flex:0 0 auto}
+.quote-submit{width:100%;justify-content:center;min-height:50px;border:0;cursor:pointer}
+.quote-privacy{margin-top:13px;color:#8095a8;font-size:10px;line-height:1.6;text-align:center}
+.quote-feedback{min-height:18px;margin-top:8px;color:#83e8ff;font-size:12px;text-align:center}
+@media(max-width:850px){.quote-layout{grid-template-columns:1fr}.quote-intro{position:static;padding-top:0}.quote-intro h2{max-width:600px}}
+@media(max-width:560px){.quote-fields{grid-template-columns:1fr}.quote-field-full{grid-column:auto}.quote-form{padding:21px}.quote-form-heading h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.quote-field input,.quote-field select,.quote-field textarea{transition:none}}
