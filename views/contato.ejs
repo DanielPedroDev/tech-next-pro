@@ -27,6 +27,7 @@
 
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/visual-upgrade.css">
+    <link rel="stylesheet" href="/orcamento.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,6 +156,86 @@
 
         </div>
 
+    </section>
+
+
+    <section class="section quote-section" id="orcamento">
+        <div class="container">
+            <div class="quote-layout">
+                <div class="quote-intro">
+                    <span class="section-label">ORÇAMENTO INTELIGENTE</span>
+                    <h2>Conte sua ideia. <span>Vamos tirar do papel.</span></h2>
+                    <p>Preencha os dados principais e prepare uma mensagem organizada para nossa equipe. Você revisa e envia pelo WhatsApp.</p>
+                    <ul class="quote-benefits">
+                        <li>Atendimento direto pelo WhatsApp</li>
+                        <li>Informações organizadas desde o primeiro contato</li>
+                        <li>Sem cadastro e sem envio automático de dados</li>
+                    </ul>
+                </div>
+                <form class="quote-form" id="quote-form">
+                    <div class="quote-form-heading">
+                        <span class="quote-step">01 / NOVO PROJETO</span>
+                        <h3>Solicite seu orçamento</h3>
+                        <p>Os campos com * são obrigatórios.</p>
+                    </div>
+                    <div class="quote-fields">
+                        <label class="quote-field">
+                            <span>Seu nome *</span>
+                            <input name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos chamar você?" required>
+                        </label>
+                        <label class="quote-field">
+                            <span>WhatsApp para contato *</span>
+                            <input name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000" required>
+                        </label>
+                        <label class="quote-field quote-field-full">
+                            <span>Qual serviço você procura? *</span>
+                            <select name="servico" required>
+                                <option value="">Selecione uma opção</option>
+                                <option>Criação de site</option>
+                                <option>Loja virtual</option>
+                                <option>Sistema personalizado</option>
+                                <option>Manutenção de computador</option>
+                                <option>Suporte técnico</option>
+                                <option>Produtos e acessórios</option>
+                                <option>Outro projeto</option>
+                            </select>
+                        </label>
+                        <label class="quote-field quote-field-full">
+                            <span>Conte um pouco sobre o que precisa *</span>
+                            <textarea name="detalhes" rows="4" maxlength="1200" placeholder="Descreva sua ideia, necessidade ou problema..." required></textarea>
+                        </label>
+                        <label class="quote-field">
+                            <span>Prazo desejado</span>
+                            <select name="prazo">
+                                <option value="">Ainda não definido</option>
+                                <option>O quanto antes</option>
+                                <option>Dentro de 30 dias</option>
+                                <option>De 1 a 3 meses</option>
+                                <option>Sem urgência</option>
+                            </select>
+                        </label>
+                        <label class="quote-field">
+                            <span>Faixa de investimento (opcional)</span>
+                            <select name="orcamento">
+                                <option value="">Prefiro conversar</option>
+                                <option>Até R$ 500</option>
+                                <option>R$ 500 a R$ 1.500</option>
+                                <option>R$ 1.500 a R$ 3.000</option>
+                                <option>R$ 3.000 a R$ 5.000</option>
+                                <option>Acima de R$ 5.000</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="quote-consent">
+                        <input type="checkbox" name="consentimento" required>
+                        <span>Autorizo o uso dessas informações para responder à minha solicitação de orçamento. Entendo que nada será enviado até eu confirmar a mensagem no WhatsApp. *</span>
+                    </label>
+                    <button class="btn btn-primary quote-submit" type="submit">Preparar mensagem no WhatsApp <span>→</span></button>
+                    <p class="quote-privacy">Seus dados não são armazenados por este formulário. A mensagem será aberta para você revisar antes de enviar.</p>
+                    <p class="quote-feedback" id="quote-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
     </section>
 
     <section class="section services-section">
@@ -322,6 +403,7 @@
 
 </footer>
 
+<script src="/orcamento.js"></script>
 <script src="/script.js"></script>
 
 </body>
