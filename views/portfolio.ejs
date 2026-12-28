@@ -133,6 +133,49 @@
             .project-content { padding: 22px; }
         }
 
+
+        .portfolio-real-grid .real-project-card{display:flex;flex-direction:column;min-width:0}
+        .portfolio-real-grid .project-preview{min-height:300px;padding:18px 20px 16px;gap:14px}
+        .project-preview-vitamore{background:radial-gradient(circle at 80% 20%,rgba(207,171,103,.22),transparent 36%),linear-gradient(135deg,#241f18,#080b10)}
+        .project-preview-pascom{background:radial-gradient(circle at 20% 15%,rgba(0,217,255,.2),transparent 38%),linear-gradient(135deg,#09253a,#030910)}
+        .project-preview-catequese{background:radial-gradient(circle at 75% 20%,rgba(104,141,255,.2),transparent 38%),linear-gradient(135deg,#101c3c,#030910)}
+        .project-preview-nero{background:radial-gradient(circle at 75% 18%,rgba(0,217,255,.2),transparent 38%),linear-gradient(135deg,#0a1830,#030910)}
+        .mini-browser{position:relative;z-index:1;overflow:hidden;min-height:195px;border:1px solid rgba(150,205,255,.24);border-radius:11px;background:rgba(3,8,15,.86);box-shadow:0 18px 38px rgba(0,0,0,.38),0 0 28px rgba(0,145,255,.08);transform:perspective(900px) rotateX(2deg);transition:transform .4s ease,border-color .4s ease}
+        .real-project-card:hover .mini-browser{transform:perspective(900px) rotateX(0) translateY(-3px);border-color:rgba(0,217,255,.48)}
+        .mini-browser-bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 9px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035)}
+        .mini-browser-bar i{width:5px;height:5px;border-radius:50%;background:#5d7185}
+        .mini-browser-bar span{overflow:hidden;margin-left:6px;color:#71869b;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+        .mini-vitamore,.mini-pascom,.mini-catequese,.mini-nero{min-height:168px;padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
+        .mini-vitamore{background:radial-gradient(circle at 85% 15%,rgba(212,177,112,.18),transparent 40%),linear-gradient(110deg,#16130f,#0b0c0e)}
+        .mini-vitamore .mini-kicker{color:#d7b777}
+        .mini-vitamore strong{font-family:Georgia,serif;font-size:clamp(19px,2.3vw,28px);line-height:1.05;color:#f4ead8;font-weight:500}
+        .mini-vitamore small,.mini-pascom small,.mini-catequese small,.mini-nero small{font-size:9px;color:#aebdca}
+        .mini-vitamore b{margin-top:4px;padding:6px 9px;border:1px solid rgba(215,183,119,.6);font-size:7px;letter-spacing:1px;color:#e4c990}
+        .mini-pascom{background:radial-gradient(circle at 80% 20%,rgba(0,217,255,.16),transparent 42%),linear-gradient(115deg,#071a2b,#0a111b)}
+        .mini-pascom .mini-kicker,.mini-catequese .mini-kicker,.mini-nero .mini-kicker{font-size:8px;letter-spacing:2px;color:#7bdfff;font-weight:800}
+        .mini-pascom strong{font-size:30px;letter-spacing:3px;color:#f4f8ff;text-shadow:0 0 18px rgba(0,217,255,.25)}
+        .mini-pascom-lines{display:flex;gap:5px;width:100%;margin-top:5px}
+        .mini-pascom-lines i{height:4px;border-radius:4px;background:linear-gradient(90deg,#0877ff,#00d9ff);width:28%}
+        .mini-catequese{background:radial-gradient(circle at 85% 10%,rgba(105,135,255,.2),transparent 40%),linear-gradient(115deg,#101a38,#0a1020)}
+        .mini-catequese strong{font-size:23px;line-height:1.05;color:#f3f5ff}
+        .mini-catequese-grid{display:flex;gap:7px;margin-top:4px}
+        .mini-catequese-grid i{width:33px;height:16px;border:1px solid rgba(142,166,255,.5);border-radius:4px;background:rgba(90,120,255,.12)}
+        .mini-nero{background:radial-gradient(circle at 85% 15%,rgba(0,217,255,.16),transparent 42%),linear-gradient(115deg,#07172c,#080d17)}
+        .mini-nero strong{font-size:24px;line-height:1.06;color:#f4f8ff}
+        .mini-login{display:flex;align-items:center;gap:7px;width:100%;margin-top:3px}
+        .mini-login i{height:15px;flex:1;border:1px solid rgba(125,179,215,.28);border-radius:4px;background:rgba(255,255,255,.035)}
+        .mini-login b{padding:5px 9px;border-radius:4px;background:linear-gradient(90deg,#086eff,#00bfe8);font-size:7px;letter-spacing:.8px;color:white}
+        .mini-kicker{font-size:8px;letter-spacing:1.5px;font-weight:800}
+        .preview-disclaimer{position:relative;z-index:1;align-self:flex-start;font-size:8px;letter-spacing:1px;color:#8298aa}
+        .project-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:18px}
+        .project-card-footer .project-status{margin-top:0}
+        .project-visit{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(0,217,255,.32);border-radius:8px;color:#eaf8ff;font-size:11px;font-weight:700;transition:.25s ease}
+        .project-visit:hover{background:rgba(0,145,255,.15);border-color:rgba(0,217,255,.7);box-shadow:0 0 22px rgba(0,145,255,.15)}
+        .project-visit span{color:var(--cyan);font-size:14px}
+        .real-project-card .project-content{height:100%}
+        @media(max-width:520px){.portfolio-real-grid .project-preview{min-height:270px;padding:15px}.mini-browser{min-height:185px}.mini-vitamore,.mini-pascom,.mini-catequese,.mini-nero{min-height:158px;padding:15px}.project-card-footer{align-items:flex-start}}
+        @media(prefers-reduced-motion:reduce){.mini-browser,.real-project-card:hover .mini-browser{transform:none;transition:none}}
+
     </style>
 </head>
 
@@ -190,94 +233,114 @@
         <div class="section-heading">
             <span class="section-label">PROJETOS EM DESTAQUE</span>
             <h2>Desenvolvimento com <span>propósito.</span></h2>
-            <p>Conheça alguns projetos e soluções digitais: um site institucional, plataformas web e sistemas personalizados para organizar informações e facilitar tarefas.</p>
+            <p>Quatro experiências digitais, cada uma construída para um contexto e uma necessidade.</p>
         </div>
 
-        <div class="projects-grid">
-
-            <article class="project-card">
-                <div class="project-preview system">
-                    <div class="preview-top"><span>SISTEMA WEB</span><span>01</span></div>
-                    <div class="preview-icon">&lt;/&gt;</div>
-                    <div class="preview-title">Busca de Registros <span>de Fiéis</span></div>
+        <div class="projects-grid portfolio-real-grid">
+            <article class="project-card real-project-card">
+                <div class="project-preview project-preview-vitamore">
+                    <div class="preview-top"><span>WEBSITE INSTITUCIONAL</span><span>01 / 04</span></div>
+                    <div class="mini-browser">
+                        <div class="mini-browser-bar"><i></i><i></i><i></i><span>vitamoreestetica.com.br</span></div>
+                        <div class="mini-vitamore">
+                            <span class="mini-kicker">VITAMORE · ESTÉTICA AVANÇADA</span>
+                            <strong>Beleza, cuidado<br>e tecnologia.</strong>
+                            <small>Tratamentos e experiências de bem-estar</small>
+                            <b>CONHEÇA NOSSOS PROCEDIMENTOS</b>
+                        </div>
+                    </div>
+                    <span class="preview-disclaimer">REPRESENTAÇÃO VISUAL DO PROJETO</span>
                 </div>
                 <div class="project-content">
-                    <span class="project-category">GESTÃO E REGISTROS</span>
-                    <h3>Paróquia São José — Carpina</h3>
-                    <p>
-                        Sistema desenvolvido para organizar e facilitar a busca de
-                        registros de sacramentos, pessoas e documentos da paróquia.
-                    </p>
-                    <div class="tech-list">
-                        <span>Node.js</span><span>Express</span><span>EJS</span><span>SQLite</span><span>OCR</span>
+                    <span class="project-category">SITE INSTITUCIONAL · SAÚDE E BELEZA</span>
+                    <h3>Vitamore — Estética Avançada</h3>
+                    <p>Presença digital para clínica de estética, com apresentação da marca, categorias de procedimentos e canais de contato para aproximar a clínica de seus clientes.</p>
+                    <div class="tech-list"><span>Website responsivo</span><span>Apresentação de serviços</span><span>Contato digital</span></div>
+                    <div class="project-card-footer">
+                        <span class="project-status"><i></i> Projeto publicado</span>
+                        <a class="project-visit" href="https://www.vitamoreestetica.com.br/" target="_blank" rel="noopener noreferrer">Visitar projeto <span>↗</span></a>
                     </div>
-                    <div class="project-status"><i></i> Sistema personalizado</div>
                 </div>
             </article>
 
-            <article class="project-card">
-                <div class="project-preview collect">
-                    <div class="preview-top"><span>GESTÃO</span><span>02</span></div>
-                    <div class="preview-icon">⚙</div>
-                    <div class="preview-title">Sistema de <span>Coleta</span></div>
+            <article class="project-card real-project-card">
+                <div class="project-preview project-preview-pascom">
+                    <div class="preview-top"><span>PLATAFORMA WEB</span><span>02 / 04</span></div>
+                    <div class="mini-browser">
+                        <div class="mini-browser-bar"><i></i><i></i><i></i><span>pascom-paroquia-sao-jose.onrender.com</span></div>
+                        <div class="mini-pascom">
+                            <span class="mini-kicker">PARÓQUIA SÃO JOSÉ</span>
+                            <strong>PASCOM</strong>
+                            <small>Pastoral da Comunicação</small>
+                            <div class="mini-pascom-lines"><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    <span class="preview-disclaimer">REPRESENTAÇÃO VISUAL DO PROJETO</span>
                 </div>
                 <div class="project-content">
-                    <span class="project-category">SISTEMA DE GESTÃO</span>
-                    <h3>Sistema de Coleta</h3>
-                    <p>
-                        Plataforma web para cadastro e organização de informações,
-                        com autenticação e diferentes níveis de acesso.
-                    </p>
-                    <div class="tech-list">
-                        <span>Node.js</span><span>Express</span><span>EJS</span><span>SQLite</span><span>RBAC</span>
+                    <span class="project-category">SISTEMA WEB · COMUNICAÇÃO PAROQUIAL</span>
+                    <h3>PASCOM — Paróquia São José</h3>
+                    <p>Plataforma digital desenvolvida para apoiar as atividades e a presença online da Pastoral da Comunicação da Paróquia São José.</p>
+                    <div class="tech-list"><span>Plataforma web</span><span>Comunicação</span><span>Projeto paroquial</span></div>
+                    <div class="project-card-footer">
+                        <span class="project-status"><i></i> Projeto publicado</span>
+                        <a class="project-visit" href="https://pascom-paroquia-sao-jose.onrender.com/" target="_blank" rel="noopener noreferrer">Visitar projeto <span>↗</span></a>
                     </div>
-                    <div class="project-status"><i></i> Sistema personalizado</div>
                 </div>
             </article>
 
-            <article class="project-card">
-                <div class="project-preview web">
-                    <div class="preview-top"><span>DESENVOLVIMENTO WEB</span><span>03</span></div>
-                    <div class="preview-icon">✦</div>
-                    <div class="preview-title">Sites <span>Personalizados</span></div>
+            <article class="project-card real-project-card">
+                <div class="project-preview project-preview-catequese">
+                    <div class="preview-top"><span>SISTEMA WEB</span><span>03 / 04</span></div>
+                    <div class="mini-browser">
+                        <div class="mini-browser-bar"><i></i><i></i><i></i><span>pastoral-catequese-sao-jose.onrender.com</span></div>
+                        <div class="mini-catequese">
+                            <span class="mini-kicker">PARÓQUIA SÃO JOSÉ</span>
+                            <strong>Pastoral da<br>Catequese</strong>
+                            <small>Organização e apoio às atividades pastorais</small>
+                            <div class="mini-catequese-grid"><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    <span class="preview-disclaimer">REPRESENTAÇÃO VISUAL DO PROJETO</span>
                 </div>
                 <div class="project-content">
-                    <span class="project-category">WEB DESIGN & DEVELOPMENT</span>
-                    <h3>Sites para empresas e profissionais</h3>
-                    <p>
-                        Desenvolvimento de páginas modernas, responsivas e alinhadas
-                        à identidade de cada negócio, com foco em presença digital.
-                    </p>
-                    <div class="tech-list">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>EJS</span>
+                    <span class="project-category">SISTEMA WEB · GESTÃO PASTORAL</span>
+                    <h3>Pastoral Catequese — São José</h3>
+                    <p>Solução digital voltada à organização das atividades da Pastoral da Catequese, apoiando a rotina e o acompanhamento de suas atividades.</p>
+                    <div class="tech-list"><span>Plataforma web</span><span>Organização pastoral</span><span>Projeto paroquial</span></div>
+                    <div class="project-card-footer">
+                        <span class="project-status"><i></i> Projeto publicado</span>
+                        <a class="project-visit" href="https://pastoral-catequese-sao-jose.onrender.com/" target="_blank" rel="noopener noreferrer">Visitar projeto <span>↗</span></a>
                     </div>
-                    <div class="project-status"><i></i> Desenvolvimento sob medida</div>
                 </div>
             </article>
 
-            <article class="project-card">
-                <div class="project-preview">
-                    <div class="preview-top"><span>SOLUÇÕES DIGITAIS</span><span>04</span></div>
-                    <div class="preview-icon">+</div>
-                    <div class="preview-title">Seu projeto <span>pode estar aqui.</span></div>
+            <article class="project-card real-project-card">
+                <div class="project-preview project-preview-nero">
+                    <div class="preview-top"><span>PLATAFORMA DIGITAL</span><span>04 / 04</span></div>
+                    <div class="mini-browser">
+                        <div class="mini-browser-bar"><i></i><i></i><i></i><span>neroconnect.com.br</span></div>
+                        <div class="mini-nero">
+                            <span class="mini-kicker">NERO CONNECT</span>
+                            <strong>Conectividade<br>em um só lugar.</strong>
+                            <small>Área de acesso à plataforma</small>
+                            <div class="mini-login"><i></i><i></i><b>ACESSAR</b></div>
+                        </div>
+                    </div>
+                    <span class="preview-disclaimer">REPRESENTAÇÃO VISUAL · ÁREA DE LOGIN</span>
                 </div>
                 <div class="project-content">
-                    <span class="project-category">PRÓXIMO PROJETO</span>
-                    <h3>Vamos construir sua solução</h3>
-                    <p>
-                        Precisa de um site, sistema ou ferramenta personalizada?
-                        A Tech Next Pro desenvolve a solução de acordo com seu objetivo.
-                    </p>
-                    <div class="tech-list">
-                        <span>Sites</span><span>Sistemas</span><span>Automação</span><span>Web</span>
+                    <span class="project-category">PLATAFORMA WEB · ACESSO AUTENTICADO</span>
+                    <h3>Nero Connect</h3>
+                    <p>Plataforma web com acesso por autenticação. A apresentação pública destaca a experiência de entrada, sem expor telas internas ou informações de contas.</p>
+                    <div class="tech-list"><span>Plataforma web</span><span>Autenticação</span><span>Acesso seguro</span></div>
+                    <div class="project-card-footer">
+                        <span class="project-status"><i></i> Acesso à plataforma</span>
+                        <a class="project-visit" href="https://www.neroconnect.com.br/login" target="_blank" rel="noopener noreferrer">Acessar plataforma <span>↗</span></a>
                     </div>
-                    <a href="https://wa.me/5581999606951?text=Ol%C3%A1%21%20Vim%20pelo%20portf%C3%B3lio%20da%20Tech%20Next%20Pro%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:20px;">
-                        Falar sobre meu projeto <span>→</span>
-                    </a>
                 </div>
             </article>
-
-        </div>
+        </div>>
     </div>
 </section>
 
